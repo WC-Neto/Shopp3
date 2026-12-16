@@ -18,7 +18,7 @@ O projeto utiliza persistência relacional com **SQLAlchemy** e **SQLite**. O co
 
 ### 1. Clonar o repositório e acessar a pasta:
 ```bash
-git clone <URL_DO_SEU_REPOSITORIO>
+git clone https://github.com/WC-Neto/Shopp3.git
 cd shopp3
 
 1. Ativar o ambiente virtual e instalar dependências:
