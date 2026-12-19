@@ -5,8 +5,7 @@ class LojaModel(Base):
     __tablename__ = "lojas"
 
     id = Column(Integer, primary_key=True, index=True)
-    
-    nome_fantasia = Column(String, index=True, nullable=False)
-    endereco = Column(String, nullable=False)
-    whatsapp = Column(String, nullable=False) 
-    categoria = Column(String, nullable=True) 
+    nome_fantasia = Column(String(100), index=True, nullable=False)
+    endereco = Column(String(200), nullable=False)
+    whatsapp = Column(String(20), nullable=False)
+    categoria = Column(String(50), nullable=True)

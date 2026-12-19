@@ -1,0 +1,10 @@
+venv
+__pycache__
+*.pyc
+.pytest_cache
+shopp3.db
+shopp3_front
+tests
+.git
+.gitignore
+README.md

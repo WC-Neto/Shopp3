@@ -1,37 +1,30 @@
 # Shopp3 - API Vitrine Local 🛍️
 
-Backend desenvolvido em **FastAPI** para conectar moradores ao comércio local.
+Aplicação full-stack containerizada com **Docker Compose** para conectar moradores ao comércio local.
 
 ---
 
-## 👥 Integrantes da Dupla
-* Walter Camargo Neto
+## 👥 Integrante
+- Walter Camargo Neto
 
 ---
 
-## 🗄️ Persistência de Dados
-O projeto utiliza persistência relacional com **SQLAlchemy** e **SQLite**. O controle e versionamento do esquema do banco de dados são gerenciados através de migrações com o **Alembic** 📦.
+## 🏗️ Arquitetura (3 Containers)
+Os serviços rodam em uma rede bridge isolada (`shopp3_net`) e se comunicam pelo DNS interno do Docker:
+
+| Serviço | Container | Tecnologia | Porta |
+| :--- | :--- | :--- | :--- |
+| **db** | `shopp3_db` | MySQL 8.0 (volume `mysql_data`) | `3306` (interna) |
+| **backend** | `shopp3_backend` | FastAPI + SQLAlchemy + PyMySQL | `8000` |
+| **frontend** | `shopp3_frontend` | Next.js | `3000` |
+
+> O `backend` utiliza `DATABASE_URL` via variável de ambiente para conectar ao MySQL (`db:3306`) e mantém fallback local para SQLite caso executado fora do Docker.
 
 ---
 
-## 🚀 Como Executar o Projeto Localmente
+## 🚀 Como Executar com Docker (Recomendado)
 
-### 1. Clonar o repositório e acessar a pasta:
+### 1. Clonar o repositório
 ```bash
 git clone https://github.com/WC-Neto/Shopp3.git
-cd shopp3
-
-1. Ativar o ambiente virtual e instalar dependências:
-Bash
-# No Windows:
-.\venv\Scripts\activate
-
-# Instalar dependências
-pip install -r requirements.txt
-2. Executar as migrações do banco de dados (Alembic):
-Bash
-alembic upgrade head
-3. Executar a aplicação FastAPI:
-Bash
-uvicorn main:app --reload
-A documentação interativa estará disponível em: http://127.0.0.1:8000/docs
+cd Shopp3

@@ -1,0 +1,50 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: shopp3_db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: shopp3
+      MYSQL_USER: shopp3_user
+      MYSQL_PASSWORD: shopp3_password
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - shopp3_net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-prootpassword"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: .
+    container_name: shopp3_backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: mysql+pymysql://shopp3_user:shopp3_password@db:3306/shopp3
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - shopp3_net
+
+  frontend:
+    build: ./shopp3_front
+    container_name: shopp3_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    depends_on:
+      - backend
+    networks:
+      - shopp3_net
+
+volumes:
+  mysql_data:
+
+networks:
+  shopp3_net:
+    driver: bridge

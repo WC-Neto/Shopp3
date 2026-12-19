@@ -5,9 +5,9 @@ class ProdutoModel(Base):
     __tablename__ = "produtos"
 
     id = Column(Integer, primary_key=True, index=True)
-    nome = Column(String, index=True, nullable=False)
-    descricao = Column(String, nullable=True)
+    nome = Column(String(100), index=True, nullable=False)
+    descricao = Column(String(255), nullable=True)
     preco = Column(Float, nullable=False)
-    categoria = Column(String, index=True, nullable=False)
+    categoria = Column(String(50), index=True, nullable=False)
     em_estoque = Column(Boolean, default=True)
     loja_id = Column(Integer, default=1)
